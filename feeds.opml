@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="1.0">
+    <head>
+        <title>David subscriptions in feedly Cloud</title>
+    </head>
+    <body>
+        <outline text="1 · Top immunology" title="1 · Top immunology">
+            <outline type="rss" text="Science Immunology" title="Science Immunology" xmlUrl="https://www.science.org/action/showFeed?type=etoc&amp;feed=rss&amp;jc=sciimmunol" htmlUrl="https://www.science.org/loi/sciimmunol?af=R" />
+            <outline type="rss" text="Journal of Experimental Medicine Latest Issue" title="Journal of Experimental Medicine Latest Issue" xmlUrl="https://rupress.org/rss/site_1000003/1000004.xml" htmlUrl="https://rupress.org/jem" />
+            <outline type="rss" text="Nature Immunology" title="Nature Immunology" xmlUrl="http://feeds.nature.com/ni/rss/current" htmlUrl="http://feeds.nature.com/ni/rss/current" />
+            <outline type="rss" text="Immunity" title="Immunity" xmlUrl="http://rss.sciencedirect.com/publication/science/10747613" htmlUrl="https://www.sciencedirect.com/journal/immunity" />
+            <outline type="rss" text="Nature Communications: Immunology" title="Nature Communications: Immunology" xmlUrl="https://www.nature.com/subjects/immunology/ncomms.rss" htmlUrl="https://www.nature.com/subjects/immunology/ncomms" />
+        </outline>
+        <outline text="2 · Don't-miss (general &amp; clinical)" title="2 · Don't-miss (general &amp; clinical)">
+            <outline type="rss" text="JCI Insight -- New Articles" title="JCI Insight -- New Articles" xmlUrl="http://content.jci.org/rss/new" htmlUrl="https://insight.jci.org/current" />
+            <outline type="rss" text="Cell" title="Cell" xmlUrl="http://rss.sciencedirect.com/publication/science/00928674" htmlUrl="https://www.sciencedirect.com/journal/cell" />
+            <outline type="rss" text="Cell Reports" title="Cell Reports" xmlUrl="http://rss.sciencedirect.com/publication/science/22111247" htmlUrl="https://www.sciencedirect.com/journal/cell-reports" />
+            <outline type="rss" text="Science Magazine" title="Science Magazine" xmlUrl="http://www.sciencemag.org/rss/current.xml" htmlUrl="https://www.science.org/journal/science" />
+            <outline type="rss" text="Nature" title="Nature" xmlUrl="http://www.nature.com/nature/current_issue/rss" htmlUrl="http://feeds.nature.com/nature/rss/current" />
+            <outline type="rss" text="Proceedings of the National Academy of Sciences: Immunology and Inflammation" title="Proceedings of the National Academy of Sciences: Immunology and Inflammation" xmlUrl="http://www.pnas.org/rss/Immunology.xml" htmlUrl="https://www.pnas.org/action/doSearch?af=R" />
+            <outline type="rss" text="The Journal of Clinical Investigation" title="The Journal of Clinical Investigation" xmlUrl="https://www.jci.org/rss/new" htmlUrl="https://www.jci.org/" />
+        </outline>
+        <outline text="3 · Preprints" title="3 · Preprints">
+            <outline type="rss" text="bioRxiv Immunology" title="bioRxiv Immunology" xmlUrl="http://connect.biorxiv.org/biorxiv_xml.php?subject=immunology" htmlUrl="https://biorxiv.org" />
+            <outline type="rss" text="Germinal Center" title="Germinal Center" xmlUrl="https://europepmc.org/searchrss?query=TITLE_ABS:(%22Germinal%20Center%22)%20AND%20(SRC:PPR)&amp;sortBy=FIRST_PDATE_D+desc&amp;page=1&amp;mode=rss" htmlUrl="http://europepmc.org/search/?page=1&amp;amp;query=TITLE_ABS%3A%28%22Germinal+Center%22%29+AND+%28SRC%3APPR%29&amp;source=rss" />
+            <outline type="rss" text="Europe PMC Search: (((((&quot;T cell&quot;) OR (&quot;B cell&quot;)) OR (&quot;B-cell&quot;)) OR (&quot;T-cell&quot;)) AND (&quot;Research Square&quot;)) AND (SRC:PPR) [All citations]" title="Europe PMC Search: (((((&quot;T cell&quot;) OR (&quot;B cell&quot;)) OR (&quot;B-cell&quot;)) OR (&quot;T-cell&quot;)) AND (&quot;Research Square&quot;)) AND (SRC:PPR) [All citations]" xmlUrl="https://europepmc.org/searchrss?query=(((((%22T%20cell%22)%20OR%20(%22B%20cell%22))%20OR%20(%22B-cell%22))%20OR%20(%22T-cell%22))%20AND%20(%22Research%20Square%22))%20AND%20(SRC:PPR)&amp;sortBy=FIRST_PDATE_D+desc&amp;page=2&amp;mode=rss" htmlUrl="http://europepmc.org/search/?page=2&amp;amp;query=%28%28%28%28%28%22T+cell%22%29+OR+%28%22B+cell%22%29%29+OR+%28%22B-cell%22%29%29+OR+%28%22T-cell%22%29%29+AND+%28%22Research+Square%22%29%29+AND+%28SRC%3APPR%29&amp;source=rss" />
+            <outline type="rss" text="T and B cell" title="T and B cell" xmlUrl="https://europepmc.org/searchrss?query=((((TITLE_ABS:(%22B-cell%22))%20OR%20TITLE_ABS:(%22B%20cell%22))%20OR%20TITLE_ABS:(%22T%20cell%22))%20OR%20TITLE_ABS:(%22T%20cell%22))%20AND%20(SRC:PPR)%20(%22Research%20Square%22)%20AND%20(SRC:PPR)&amp;sortBy=FIRST_PDATE_D+desc&amp;page=1&amp;mode=rss" htmlUrl="http://europepmc.org/search/?page=1&amp;amp;query=%28%28%28%28TITLE_ABS%3A%28%22B-cell%22%29%29+OR+TITLE_ABS%3A%28%22B+cell%22%29%29+OR+TITLE_ABS%3A%28%22T+cell%22%29%29+OR+TITLE_ABS%3A%28%22T+cell%22%29%29+AND+%28SRC%3APPR%29+%28%22Research+Square%22%29+AND+%28SRC%3APPR%29&amp;source=rss" />
+            <outline type="rss" text="Europe PMC Search: (&quot;B cell&quot; OR &quot;B-cell&quot;) AND (SRC:PPR) AND &quot;Research Square&quot; [All citations]" title="Europe PMC Search: (&quot;B cell&quot; OR &quot;B-cell&quot;) AND (SRC:PPR) AND &quot;Research Square&quot; [All citations]" xmlUrl="https://europepmc.org/searchrss?query=(%22B%20cell%22%20OR%20%22B-cell%22)%20AND%20(SRC:PPR)%20AND%20%22Research%20Square%22&amp;sortBy=FIRST_PDATE_D+desc&amp;page=1&amp;mode=rss" htmlUrl="http://europepmc.org/search/?page=1&amp;amp;query=%28%22B+cell%22+OR+%22B-cell%22%29+AND+%28SRC%3APPR%29+AND+%22Research+Square%22&amp;source=rss" />
+        </outline>
+        <outline text="4 · Other immunology" title="4 · Other immunology">
+            <outline type="rss" text="Immunology : nature.com subject feeds" title="Immunology : nature.com subject feeds" xmlUrl="http://www.nature.com/subjects/immunology.rss" htmlUrl="https://www.nature.com/subjects/immunology" />
+            <outline type="rss" text="International Immunology Current Issue" title="International Immunology Current Issue" xmlUrl="http://intimm.oxfordjournals.org/rss/current.xml" htmlUrl="http://academic.oup.com/intimm" />
+            <outline type="rss" text="Most Recent Articles: BMC Immunology" title="Most Recent Articles: BMC Immunology" xmlUrl="http://www.biomedcentral.com/bmcimmunol/latest/rss" htmlUrl="https://bmcimmunol.biomedcentral.com" />
+            <outline type="rss" text="Wiley: European Journal of Immunology: Table of Contents" title="Wiley: European Journal of Immunology: Table of Contents" xmlUrl="http://onlinelibrary.wiley.com/rss/journal/10.1002/(ISSN)1521-4141" htmlUrl="https://onlinelibrary.wiley.com/journal/15214141?af=R" />
+            <outline type="rss" text="AAAS: Science Immunology: Table of Contents" title="AAAS: Science Immunology: Table of Contents" xmlUrl="http://immunology.sciencemag.org/rss/current.xml" htmlUrl="https://www.science.org/journal/sciimmunol" />
+            <outline type="rss" text="Journal of Immunology Current Issue" title="Journal of Immunology Current Issue" xmlUrl="https://journals.aai.org/rss/site_1000001/1000003.xml" htmlUrl="https://journals.aai.org/jimmunol" />
+            <outline type="rss" text=": Cell Host &amp; Microbe" title=": Cell Host &amp; Microbe" xmlUrl="http://rss.sciencedirect.com/publication/science/19313128" htmlUrl="https://www.sciencedirect.com/journal/cell-host-and-microbe" />
+            <outline type="rss" text="Cellular &amp; Molecular Immunology" title="Cellular &amp; Molecular Immunology" xmlUrl="http://feeds.nature.com/cmi/rss/current" htmlUrl="http://feeds.nature.com/cmi/rss/current" />
+            <outline type="rss" text="Frontiers in Immunology | New and Recent Articles" title="Frontiers in Immunology | New and Recent Articles" xmlUrl="http://journal.frontiersin.org/journal/immunology/rss" htmlUrl="https://www.frontiersin.org/journals/immunology" />
+        </outline>
+        <outline text="5 · Reviews &amp; opinion" title="5 · Reviews &amp; opinion">
+            <outline type="rss" text="Nature Reviews Immunology" title="Nature Reviews Immunology" xmlUrl="http://feeds.nature.com/nri/rss/current" htmlUrl="http://feeds.nature.com/nri/rss/current" />
+            <outline type="rss" text="Annual Review of Immunology: Most Recent Articles" title="Annual Review of Immunology: Most Recent Articles" xmlUrl="http://www.annualreviews.org/action/showFeed?ui=45mu4&amp;mi=3fndc3&amp;ai=sl&amp;jc=immunol&amp;type=etoc&amp;feed=rss" htmlUrl="https://www.annualreviews.org/content/journals/immunol?TRACK=RSS" />
+            <outline type="rss" text="Wiley: Immunological Reviews: Table of Contents" title="Wiley: Immunological Reviews: Table of Contents" xmlUrl="http://onlinelibrary.wiley.com/rss/journal/10.1111/(ISSN)1600-065X" htmlUrl="https://onlinelibrary.wiley.com/journal/1600065x?af=R" />
+            <outline type="rss" text="Trends in Immunology" title="Trends in Immunology" xmlUrl="http://rss.sciencedirect.com/publication/science/14714906" htmlUrl="https://www.sciencedirect.com/journal/trends-in-immunology" />
+            <outline type="rss" text="Nature Reviews Cancer" title="Nature Reviews Cancer" xmlUrl="http://feeds.nature.com/nrc/rss/current" htmlUrl="http://feeds.nature.com/nrc/rss/current" />
+            <outline type="rss" text="Nature Reviews Immunology" title="Nature Reviews Immunology" xmlUrl="http://feeds.nature.com/nri/rss/current" htmlUrl="http://feeds.nature.com/nri/rss/current" />
+            <outline type="rss" text="Current Opinion in Immunology" title="Current Opinion in Immunology" xmlUrl="http://rss.sciencedirect.com/publication/science/09527915" htmlUrl="https://www.sciencedirect.com/journal/current-opinion-in-immunology" />
+            <outline type="rss" text="Nature Reviews Drug Discovery" title="Nature Reviews Drug Discovery" xmlUrl="http://feeds.nature.com/nrd/rss/current" htmlUrl="http://feeds.nature.com/nrd/rss/current" />
+        </outline>
+        <outline text="6 · Methods &amp; genomics" title="6 · Methods &amp; genomics">
+            <outline type="rss" text="Nature Methods" title="Nature Methods" xmlUrl="http://www.nature.com/nmeth/current_issue/rss" htmlUrl="http://feeds.nature.com/nmeth/rss/current" />
+            <outline type="rss" text="Nature Biotechnology" title="Nature Biotechnology" xmlUrl="http://www.nature.com/nbt/current_issue/rss/" htmlUrl="http://feeds.nature.com/nbt/rss/current" />
+            <outline type="rss" text="Nature Protocols" title="Nature Protocols" xmlUrl="http://feeds.nature.com/nprot/rss/current" htmlUrl="http://feeds.nature.com/nprot/rss/current" />
+            <outline type="rss" text="Molecular Cell" title="Molecular Cell" xmlUrl="http://rss.sciencedirect.com/publication/science/10972765" htmlUrl="https://www.sciencedirect.com/journal/molecular-cell" />
+            <outline type="rss" text="Cell Genomics" title="Cell Genomics" xmlUrl="https://www.cell.com/cell-genomics/inpress.rss" htmlUrl="https://www.cell.com/cell-genomics/home" />
+        </outline>
+        <outline text="7 · Translational &amp; therapeutics" title="7 · Translational &amp; therapeutics">
+            <outline type="rss" text="AAAS: Science Translational Medicine: Table of Contents" title="AAAS: Science Translational Medicine: Table of Contents" xmlUrl="http://stm.sciencemag.org/rss/current.xml" htmlUrl="https://www.science.org/journal/stm" />
+            <outline type="rss" text="Nature Medicine" title="Nature Medicine" xmlUrl="http://feeds.nature.com/nm/rss/current" htmlUrl="http://feeds.nature.com/nm/rss/current" />
+            <outline type="rss" text="Leukemia" title="Leukemia" xmlUrl="https://www.nature.com/leu.rss" htmlUrl="https://www.nature.com/leu/" />
+            <outline type="rss" text="npj Vaccines" title="npj Vaccines" xmlUrl="https://www.nature.com/npjvaccines.rss" htmlUrl="https://www.nature.com/npjvaccines/" />
+        </outline>
+    </body>
+</opml>

@@ -1,0 +1,10 @@
+# Local environment + generated data — never committed.
+.venv/
+data/
+data.js
+__pycache__/
+*.pyc
+.DS_Store
+
+# If you publish a read-only mirror to GitHub Pages, keep your profile private.
+# (Your profile text is also embedded in data.js, which is already ignored above.)
