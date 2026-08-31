@@ -3,7 +3,7 @@
 Your own automated **RSS + AI paper-discovery dashboard**. It pulls all your journal /
 preprint feeds, uses **Claude (via your Claude Code subscription)** to rank every new
 article against a plain-English description of your interests, and shows the most relevant
-papers as **"AI Picks"** alongside a full feed reader — all running locally on your own
+papers as **"AI Picks"**, grouped by publication week, alongside a full feed reader — all running locally on your own
 machine. No API key, no per-paper cost, nothing stored in the cloud.
 
 Think of it as the paid "AI" tier of a feed reader, self-hosted and tuned to *your* field.
@@ -56,12 +56,14 @@ python bin/setup.py            # Windows:  py bin\setup.py
   Deterministic, no AI.
 - **`rank.py`** — sends new items to `claude -p` with your `profile.md`; writes back a
   0–100 score, a topic tag, and a one-line "why". Free via your subscription.
-- **`build_dashboard.py`** — exports the DB to `data.js`, which the dashboard reads.
+- **`build_dashboard.py`** — exports the DB to `data.js`, which the dashboard reads. It keeps a long chronological pick history rather than just the latest run, so older weeks stay browsable instead of being displaced by each new ranking.
 - **`server.py`** — optional local app server that adds **feed management** and a
   **one-click open-access PDF** download. Without it, `dashboard.html` still works as a
   read-only viewer (those two buttons just hide themselves).
 - **`run_daily.py`** — runs the three steps in order and sends a desktop notification.
 - **`install_schedule.py`** — sets up the weekday-morning automation for your OS.
+
+**AI Picks are grouped by publication week.** The six most recent weeks render first, each showing its highest-scoring half with the rest one click away. Older weeks load on demand, and the **Pick week** dropdown in the left rail jumps straight to a single week.
 
 ## Tuning what it surfaces
 
