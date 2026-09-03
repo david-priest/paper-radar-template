@@ -13,7 +13,7 @@ DATA_JS = _config.DATA_JS
 PROFILE_PATH = _config.PROFILE_PATH
 
 PICK_THRESHOLD = float(os.environ.get("RSS_PICK_THRESHOLD", "70"))
-PICK_LIMIT = int(os.environ.get("RSS_PICK_LIMIT", "15"))      # AI picks shown
+PICK_LIMIT = int(os.environ.get("RSS_PICK_LIMIT", "1000"))    # retained for weekly pick history
 BROWSE_PER_FEED = int(os.environ.get("RSS_BROWSE_PER_FEED", "60"))
 
 
@@ -45,12 +45,14 @@ def main():
     last_rank = con.execute("SELECT value FROM meta WHERE key='last_rank'").fetchone()
     last_rank = last_rank[0] if last_rank else None
 
-    # AI picks: highest-scoring, most recently ranked first.
+    # Keep a substantial chronological pick history. The dashboard groups this into
+    # weeks and initially displays the most recent six; older weeks stay available on
+    # demand instead of being displaced by a later ranking run.
     picks = [row_to_item(r) for r in con.execute(
         """SELECT * FROM items
            WHERE ai_score >= ? AND is_read = 0
-           ORDER BY (ranked_at = ?) DESC, ai_score DESC, published DESC
-           LIMIT ?""", (PICK_THRESHOLD, last_rank, PICK_LIMIT))]
+           ORDER BY COALESCE(published, first_seen) DESC, ai_score DESC
+           LIMIT ?""", (PICK_THRESHOLD, PICK_LIMIT))]
 
     # Full browser, grouped by folder -> feed.
     by_folder = {}

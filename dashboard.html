@@ -81,8 +81,17 @@
   .x{margin-left:auto;font-size:12px;color:var(--muted);cursor:pointer;flex:none}
   .x:hover{color:var(--accent)}
   .picksmore{display:flex;align-items:center;justify-content:center;gap:8px;
-    color:var(--muted);font-size:12.5px;padding:16px;cursor:pointer;user-select:none}
+    width:100%;border:0;background:transparent;color:var(--muted);font-size:12.5px;
+    padding:16px;cursor:pointer;user-select:none}
   .picksmore:hover{color:var(--accent)}
+  .pickweek{display:grid;gap:8px;margin-bottom:22px}
+  .pickweek h3{margin:8px 0 0;color:var(--muted);font-size:12px;font-weight:700;
+    letter-spacing:.055em;text-transform:uppercase}
+  .weekpicker{padding:4px 8px 9px}
+  .weekpicker label{display:block;margin:0 0 4px;color:var(--muted);font-size:10.5px;
+    font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .weekpicker select{width:100%;border:1px solid var(--line);border-radius:7px;background:var(--panel);
+    color:var(--ink);font:12px/1.3 inherit;padding:5px 7px}
 
   /* ---------- profile (read-only) panel ---------- */
   details.profile{background:var(--panel);border:1px solid var(--line);border-radius:11px;
@@ -239,9 +248,10 @@ const LS_READ = "paperRadar.read";
 const read = new Set(JSON.parse(localStorage.getItem(LS_READ) || "[]"));
 let hideRead = localStorage.getItem("paperRadar.hideRead") === "1";
 let view = "picks"; // "picks" = AI Picks | "reader" = feed browser | "manage" = feed manager
-const PICKS_STEP = 25;        // AI picks revealed per "page"
-let picksShown = PICKS_STEP;  // how many are currently rendered (grows as you scroll)
-let picksObserver = null;     // IntersectionObserver that loads the next page near the bottom
+const PICK_WEEKS_SHOWN = 6;   // how many recent weeks render before "show older"
+let showOlderPickWeeks = false;
+let selectedPickWeek = null;  // non-null = rail dropdown has pinned a single week
+const expandedPickWeeks = new Set();  // weeks the user expanded past the half-preview
 let cur = null; // null=all | {folder} = whole folder | {folder,feed} = one feed
 let hasBackend = false; // true when served by server.py (feed mgmt + PDF download)
 const $ = s => document.querySelector(s);
@@ -307,16 +317,51 @@ function isNew(it){
 }
 
 /* ---------- AI picks ---------- */
-function renderPicks(){
-  const box = $("#picks"); box.innerHTML="";
-  if(picksObserver){ picksObserver.disconnect(); picksObserver=null; }
-  const picks = (D.ai_picks||[]).filter(p => !(hideRead && isRead(p.key)));
-  if(!picks.length){ box.innerHTML='<div class="empty">No unread AI picks right now. 🎉</div>'; return; }
-  picksShown = Math.min(Math.max(picksShown, PICKS_STEP), picks.length);
-  for(const p of picks.slice(0, picksShown)){
-    const el = document.createElement("div");
-    el.className = "pick" + (isRead(p.key)?" read":"");
-    el.innerHTML = `
+function pickDate(p){
+  const raw = p.published || p.ts || p.first_seen || "";
+  const day = raw.match(/^\d{4}-\d{2}-\d{2}/);
+  if(day) return new Date(day[0]+"T12:00:00"); // date-only values should not shift week by timezone
+  const d = new Date(raw);
+  return isNaN(d) ? null : d;
+}
+function localDay(d){
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+}
+function pickWeek(p){
+  const d = pickDate(p);
+  if(!d) return "undated";
+  d.setHours(12,0,0,0);
+  d.setDate(d.getDate()-((d.getDay()+6)%7)); // Monday
+  return localDay(d);
+}
+function weekLabel(key){
+  if(key==="undated") return "Older / undated";
+  const start = new Date(key+"T12:00:00");
+  const end = new Date(start); end.setDate(end.getDate()+6);
+  const fmt = {month:"short",day:"numeric"};
+  return `Week of ${start.toLocaleDateString(undefined,fmt)} \u2013 ${end.toLocaleDateString(undefined,fmt)}`;
+}
+function pickGroups(){
+  const picks = (D.ai_picks||[])
+    .filter(p => !(hideRead && isRead(p.key)));
+  const grouped = new Map();
+  for(const p of picks){
+    const week=pickWeek(p);
+    if(!grouped.has(week)) grouped.set(week,[]);
+    grouped.get(week).push(p);
+  }
+  for(const weekPicks of grouped.values()){
+    weekPicks.sort((a,b) => (b.score-a.score) ||
+      ((pickDate(b)?.getTime()||0)-(pickDate(a)?.getTime()||0)));
+  }
+  const weeks = [...grouped.keys()].sort((a,b) =>
+    a==="undated" ? 1 : b==="undated" ? -1 : b.localeCompare(a));
+  return {grouped,weeks};
+}
+function makePick(p){
+  const el = document.createElement("div");
+  el.className = "pick" + (isRead(p.key)?" read":"");
+  el.innerHTML = `
       <div class="top">
         <div class="score">${Math.round(p.score)}</div>
         <div style="flex:1;min-width:0">
@@ -327,27 +372,43 @@ function renderPicks(){
             ${p.topic?`<span class="tag">${esc(p.topic)}</span>`:""}
             <span class="tag j">${esc(p.journal)}</span>
             ${pdfBtn(p)}
-            <span class="x" data-k="${esc(p.key)}">${isRead(p.key)?"↺ unread":"✓ mark read"}</span>
+            <span class="x" data-k="${esc(p.key)}">${isRead(p.key)?"\u21ba unread":"\u2713 mark read"}</span>
           </div>
         </div>
         <span class="age" title="${esc(p.published)}">${esc(relTime(p))}</span>
       </div>`;
-    el.querySelector(".x").onclick = () => toggleRead(p.key);
-    box.appendChild(el);
-  }
-  // reveal more on scroll (sentinel near the bottom); click as a fallback
-  if(picksShown < picks.length){
-    const more = document.createElement("div");
-    more.className = "picksmore";
-    more.textContent = `Showing ${picksShown} of ${picks.length} — scroll for more`;
-    const loadMore = () => { picksShown = Math.min(picksShown + PICKS_STEP, picks.length); renderPicks(); };
-    more.onclick = loadMore;
-    box.appendChild(more);
-    if("IntersectionObserver" in window){
-      picksObserver = new IntersectionObserver(es => { if(es.some(e=>e.isIntersecting)) loadMore(); },
-        {rootMargin:"400px"});
-      picksObserver.observe(more);
+  el.querySelector(".x").onclick = () => toggleRead(p.key);
+  return el;
+}
+function renderPicks(){
+  const box = $("#picks"); box.innerHTML="";
+  const {grouped,weeks} = pickGroups();
+  if(!weeks.length){ box.innerHTML='<div class="empty">No unread AI picks right now. \ud83c\udf89</div>'; return; }
+  if(selectedPickWeek && !grouped.has(selectedPickWeek)) selectedPickWeek=null;
+  const visibleWeeks = selectedPickWeek ? [selectedPickWeek] :
+    (showOlderPickWeeks ? weeks : weeks.slice(0,PICK_WEEKS_SHOWN));
+  for(const week of visibleWeeks){
+    const section = document.createElement("section"); section.className="pickweek";
+    const heading = document.createElement("h3"); heading.textContent=weekLabel(week);
+    section.appendChild(heading);
+    const picks = grouped.get(week);
+    const shown = selectedPickWeek===week || expandedPickWeeks.has(week) ? picks : picks.slice(0,Math.ceil(picks.length/2));
+    for(const p of shown) section.appendChild(makePick(p));
+    if(shown.length < picks.length){
+      const more = document.createElement("button"); more.type="button"; more.className="picksmore";
+      const n = picks.length-shown.length;
+      more.textContent = `Show ${n} remaining pick${n===1?"":"s"} this week`;
+      more.onclick = () => { expandedPickWeeks.add(week); renderPicks(); };
+      section.appendChild(more);
     }
+    box.appendChild(section);
+  }
+  if(!selectedPickWeek && !showOlderPickWeeks && weeks.length > PICK_WEEKS_SHOWN){
+    const more = document.createElement("button"); more.type="button";
+    more.className = "picksmore";
+    more.textContent = `Show ${weeks.length-PICK_WEEKS_SHOWN} older week${weeks.length-PICK_WEEKS_SHOWN===1?"":"s"}`;
+    more.onclick = () => { showOlderPickWeeks=true; renderPicks(); };
+    box.appendChild(more);
   }
 }
 
@@ -362,8 +423,24 @@ function renderTree(){
   const picks = document.createElement("div");
   picks.className="feed navpick"+(view==="picks"?" active":"");
   picks.innerHTML=`<span>★ AI Picks</span><span class="n">${nPicks}</span>`;
-  picks.onclick=()=>{view="picks";picksShown=PICKS_STEP;renderAll();};
+  picks.onclick=()=>{view="picks";selectedPickWeek=null;renderAll();};
   tree.appendChild(picks);
+  const {grouped:pickGroupsByWeek,weeks:pickWeeks} = pickGroups();
+  if(pickWeeks.length){
+    const picker = document.createElement("div"); picker.className="weekpicker";
+    const label = document.createElement("label"); label.textContent="Pick week";
+    const select = document.createElement("select");
+    const all = document.createElement("option"); all.value=""; all.textContent="All recent weeks";
+    select.appendChild(all);
+    for(const week of pickWeeks){
+      const option = document.createElement("option"); option.value=week;
+      option.textContent=`${weekLabel(week)} (${pickGroupsByWeek.get(week).length})`;
+      select.appendChild(option);
+    }
+    select.value=selectedPickWeek||"";
+    select.onchange=()=>{selectedPickWeek=select.value||null;view="picks";renderAll();};
+    picker.append(label,select); tree.appendChild(picker);
+  }
   const sep=document.createElement("div"); sep.className="railsep"; tree.appendChild(sep);
 
   let totUnread=0; Object.values(D.by_folder||{}).forEach(f=>totUnread+=folderUnread(f));
